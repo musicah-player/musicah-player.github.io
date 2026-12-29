@@ -1,0 +1,171 @@
+/* musicah drawn as text on a grid of characters, in three looks: glass, paper and bare. */
+
+.tui {
+  text-rendering: geometricPrecision;
+  --cols: 131;
+  --rows: 33;
+  --px: 3.2ch;
+  --py: 1.15lh;
+  position: relative;
+  width: var(--wide);
+  container-type: inline-size;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--mono);
+}
+.grid {
+  font-size: calc(100cqw/(var(--cols) + 6)/.6);
+  line-height: 2.3333ch;
+  line-height: 1.4;
+  position: relative;
+  width: calc(var(--cols)*1ch);
+  height: calc(var(--rows)*1lh);
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: content-box;
+  border: solid transparent;
+  border-width: 1.1lh 0 1.1lh;
+}
+.grid span,
+.grid svg,
+.grid i,
+.grid u,
+.grid img {
+  position: absolute;
+  white-space: pre;
+  text-decoration: none;
+  max-width: none;
+}
+.grid b {
+  font-weight: 400;
+}
+.grid em {
+  font-style: normal;
+}
+.grid svg {
+  width: 1.24ch;
+  height: 1.24ch;
+  fill: currentColor;
+}
+.grid .ce {
+  text-align: center;
+}
+.grid .f {
+  color: var(--strong,var(--ink));
+}
+.grid .d {
+  color: var(--dim);
+}
+.grid .a {
+  color: var(--one);
+}
+.grid .b {
+  color: var(--two);
+}
+.grid .c {
+  color: var(--three);
+}
+.grid .h {
+  color: var(--heart);
+}
+.grid i {
+  height: max(1px,.1ch);
+  background: var(--line);
+}
+.grid i.v {
+  width: max(1px,.1ch);
+  height: auto;
+}
+.grid u {
+  height: max(1px,.14ch);
+  background: var(--line);
+}
+.grid u s {
+  display: block;
+  height: max(2px,.3ch);
+  background: var(--one);
+  width: calc(var(--fill,0)*100%);
+  transform: translateY(calc(-50% + max(.5px,.07ch)));
+}
+.grid .bar s {
+  position: relative;
+}
+.grid .bar s::after {
+  content: "";
+  position: absolute;
+  right: -.5ch;
+  top: 50%;
+  width: 1ch;
+  height: 1ch;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: var(--one);
+}
+.grid .level s {
+  background: var(--two);
+  transition: width .18s linear;
+}
+.grid .lufs {
+  display: flex;
+  align-items: flex-end;
+  background: none;
+}
+.grid .lufs s {
+  flex: 1;
+  width: auto;
+  transform: none;
+  background: var(--one);
+}
+.grid img {
+  object-fit: cover;
+  object-position: 50% 40%;
+  border-radius: var(--round,0);
+}
+.glass {
+  --mono: Geist;
+  --paper: color-mix(in srgb,var(--dark) 66%,transparent);
+  --ink: #fff6ea;
+  --dim: color-mix(in oklab,var(--cream) 74%,var(--dark));
+  --one: color-mix(in oklab,var(--accent) 75%,#fff);
+  --two: color-mix(in oklab,var(--accent-2) 75%,#fff);
+  --three: var(--one);
+  --heart: var(--two);
+  --line: #ffffff38;
+  --round: .8ch;
+  border: 1px solid #ffffff40;
+  border-radius: 20px;
+  backdrop-filter: blur(26px) saturate(1.25);
+  -webkit-backdrop-filter: blur(26px) saturate(1.25);
+  box-shadow: 0 40px 100px #0005;
+  overflow: hidden;
+}
+.paper {
+  --mono: Plain;
+  --paper: var(--cream);
+  --ink: color-mix(in oklab,var(--dark) 92%,#000);
+  --dim: color-mix(in oklab,var(--dark) 66%,var(--cream));
+  --one: color-mix(in oklab,var(--accent-2) 52%,var(--dark));
+  --two: color-mix(in oklab,var(--accent) 42%,var(--dark));
+  --three: var(--one);
+  --heart: var(--one);
+  --line: color-mix(in oklab,var(--dark) 26%,var(--cream));
+  --round: .4ch;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.bare {
+  --mono: DM;
+  --paper: none;
+  --ink: var(--cream);
+  --dim: color-mix(in oklab,var(--cream) 62%,var(--dark));
+  --one: var(--accent);
+  --two: var(--accent-2);
+  --three: var(--accent);
+  --heart: var(--accent-2);
+  --line: color-mix(in oklab,var(--cream) 30%,var(--dark));
+}
+@media (max-width:759px) {
+  .glass {
+    border-radius: 16px;
+  }
+}

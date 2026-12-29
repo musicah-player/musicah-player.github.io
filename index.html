@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>musicah, a music player for the terminal</title>
+    <meta name="description"
+      content="Free and open source music player for Linux and Windows. YouTube Music, SoundCloud and your own files in one queue. No account.">
+    <link rel="canonical" href="https://musicah-player.github.io/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icon-180.png">
+    <meta name="theme-color" content="#2a0a05">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="musicah">
+    <meta property="og:title" content="musicah, a music player for the terminal">
+    <meta property="og:description"
+      content="Free and open source music player for Linux and Windows. YouTube Music, SoundCloud and your own files in one queue. No account.">
+    <meta property="og:url" content="https://musicah-player.github.io/">
+    <meta property="og:image" content="https://musicah-player.github.io/img/card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="img/red.webp" as="image">
+    <link rel="stylesheet" href="css/player.css">
+    <link rel="stylesheet" href="css/site.css">
+    <noscript><style>.reveal,.text.reveal>*,.note p{opacity:1!important;transform:none!important}.command{background:var(--cream)}</style></noscript>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "musicah",
+      "description": "Free and open source music player for Linux and Windows. YouTube Music, SoundCloud and your own files in one queue. No account.",
+      "url": "https://musicah-player.github.io/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Linux, Windows",
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "sameAs": "https://github.com/musicah-player/musicah"
+    }
+    </script>
+  </head>
+  <body>
+    <canvas id="backdrop" aria-hidden="true"></canvas>
+    <h1>musicah</h1>
+    <nav>
+      <div><a href="#install">Install</a><a href="https://github.com/musicah-player/musicah#first-steps">Guide</a><a href="https://github.com/musicah-player/musicah">GitHub</a></div>
+    </nav>
+    <main>
+      <section class="hero" id="install">
+        <div class="intro">
+          <p>YouTube Music, SoundCloud <br>and your own files, <br>played from the terminal.</p>
+          <div
+            class="install"><div class="systems"><button data-c="curl -fsSL https://raw.githubusercontent.com/musicah-player/musicah/main/install.sh | sh" aria-pressed="true">Linux</button><button data-w data-c="irm https://raw.githubusercontent.com/musicah-player/musicah/main/install.ps1 | iex" aria-pressed="false">Windows</button></div><button class="command"><code>curl -fsSL https://raw.githubusercontent.com/musicah-player/musicah/main/install.sh | sh</code><b aria-live="polite">Copy</b></button></div>
+        </div>
+      </section>
+      <section class="stage">
+        <div class="pinned">
+          <p class="logo">musicah</p>
+          <div class="window">
+            <div class="tui glass" role="img" aria-label="musicah playing a local album in a terminal"></div>
+            <div class="note n1"
+              style="--at:18.75%"><i class="tick"></i><p><b>Your library</b><span>Favorites, albums and artists, one key away.</span></p></div>
+            <div class="note n2"
+              style="--at:95.45%"><i class="tick"></i><p><b>No keys to memorize</b><span>The last row shows the ones you need.</span></p></div>
+            <div class="note n3"
+              style="--at:69.89%"><i class="tick"></i><p><b>Covers, in a terminal</b><span>Sharp where images work, blocks elsewhere.</span></p></div>
+          </div>
+        </div>
+      </section>
+      <section class="queue">
+        <div class="terminal reveal">
+          <div class="tui paper" data-view="queue" aria-hidden="true"></div>
+        </div>
+        <div class="text reveal">
+          <h2>One queue for everything</h2>
+          <p>YouTube Music, SoundCloud and your files, mixed as you like.</p>
+          <dl>
+            <div>
+              <dt>No gaps</dt>
+              <dd>Each track runs into the next.</dd>
+            </div>
+            <div>
+              <dt>One steady volume</dt>
+              <dd>No jumps between songs.</dd>
+            </div>
+            <div>
+              <dt>Yours offline</dt>
+              <dd>Download songs in their original format.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="colors">
+        <div class="text reveal">
+          <h2>It dresses like your desktop</h2>
+          <p>musicah takes its colors from your terminal. Change the theme, and it follows.</p>
+          <dl>
+            <div>
+              <dt>No account</dt>
+              <dd>No sign-in, no statistics collected.</dd>
+            </div>
+            <div>
+              <dt>Just one command</dt>
+              <dd><code><i>$ </i>musicah play "artist title"</code>Finds the song and plays it.</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="terminal from-right reveal">
+          <div class="tui bare" data-view="strip" aria-hidden="true"></div>
+        </div>
+      </section>
+      <div class="numbers">
+        <section>
+          <div>20 ms<span>to open</span></div>
+          <div>23 MB<span>of memory while it plays</span></div>
+          <div>14 MB<span>to download</span></div>
+        </section>
+        <footer>
+          <p>Free software, GPL 3 or later. Not affiliated with Google, YouTube or SoundCloud.</p>
+          <p><a href="#install">Install</a><a href="https://github.com/musicah-player/musicah">Source code</a></p>
+        </footer>
+      </div>
+    </main>
+    <script src="js/player.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/install.js"></script>
+    <script src="js/page.js"></script>
+  </body>
+</html>
