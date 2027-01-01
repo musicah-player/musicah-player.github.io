@@ -63,7 +63,7 @@ async function start(cfg) {
     rt = document.documentElement,
     h1 = document.querySelector("h1"),
     players = [...document.querySelectorAll(".tui")];
-  const PLAYERS = players.map(Player);
+  const PLAYERS = players.map((e) => (SCENES[e.dataset.scene] || Player)(e));
   let d = () => {};
   const loaded = [false, !g];
   if (g) {

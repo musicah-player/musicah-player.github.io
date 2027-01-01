@@ -16,6 +16,7 @@ python3 -m http.server
 | File | What it does |
 |---|---|
 | `js/player.js` | Draws musicah as text |
+| `js/scenes.js` | The lyrics, the Spotify playlist and the mascot |
 | `js/scene.js` | The background and the colors |
 | `js/page.js` | What moves while scrolling |
 | `js/install.js` | The install box |

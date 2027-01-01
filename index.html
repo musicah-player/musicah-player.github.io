@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>musicah, a music player for the terminal</title>
     <meta name="description"
-      content="Free and open source music player for Linux and Windows. YouTube Music, SoundCloud and your own files in one queue. No account.">
+      content="Free and open source music player for Linux and Windows. YouTube Music, SoundCloud and your own files in one queue, with lyrics. No account.">
     <link rel="canonical" href="https://musicah-player.github.io/">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="img/icon-180.png">
@@ -14,7 +14,7 @@
     <meta property="og:site_name" content="musicah">
     <meta property="og:title" content="musicah, a music player for the terminal">
     <meta property="og:description"
-      content="Free and open source music player for Linux and Windows. YouTube Music, SoundCloud and your own files in one queue. No account.">
+      content="Free and open source music player for Linux and Windows. YouTube Music, SoundCloud and your own files in one queue, with lyrics. No account.">
     <meta property="og:url" content="https://musicah-player.github.io/">
     <meta property="og:image" content="https://musicah-player.github.io/img/card.jpg">
     <meta property="og:image:width" content="1200">
@@ -24,13 +24,13 @@
     <link rel="preload" href="img/red.webp" as="image">
     <link rel="stylesheet" href="css/player.css">
     <link rel="stylesheet" href="css/site.css">
-    <noscript><style>.reveal,.text.reveal>*,.note p{opacity:1!important;transform:none!important}.command{background:var(--cream)}</style></noscript>
+    <noscript><style>.reveal,.text.reveal>*,.note p{opacity:1!important;transform:none!important}.command{background:var(--cream)}.duo{height:auto!important}.duo .fixed{display:block;position:static;height:auto}.duo .terminal{display:none}.duo .step{opacity:1!important;visibility:visible!important;transform:none!important;padding:5vh 0!important}</style></noscript>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "musicah",
-      "description": "Free and open source music player for Linux and Windows. YouTube Music, SoundCloud and your own files in one queue. No account.",
+      "description": "Free and open source music player for Linux and Windows. YouTube Music, SoundCloud and your own files in one queue, with lyrics. No account.",
       "url": "https://musicah-player.github.io/",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Linux, Windows",
@@ -68,62 +68,118 @@
           </div>
         </div>
       </section>
-      <section class="queue">
-        <div class="terminal reveal">
-          <div class="tui paper" data-view="queue" aria-hidden="true"></div>
-        </div>
-        <div class="text reveal">
-          <h2>One queue for everything</h2>
-          <p>YouTube Music, SoundCloud and your files, mixed as you like.</p>
-          <dl>
-            <div>
-              <dt>No gaps</dt>
-              <dd>Each track runs into the next.</dd>
-            </div>
-            <div>
-              <dt>One steady volume</dt>
-              <dd>No jumps between songs.</dd>
-            </div>
-            <div>
-              <dt>Yours offline</dt>
-              <dd>Download songs in their original format.</dd>
-            </div>
-          </dl>
+      <section class="duo" data-phase="0">
+        <div class="fixed">
+          <div class="terminal reveal">
+            <div class="tui paper" data-scene="QueueLyrics" aria-hidden="true"></div>
+          </div>
+          <div class="text step">
+            <h2>One queue for everything</h2>
+            <p>YouTube Music, SoundCloud and your files, mixed as you like.</p>
+            <dl>
+              <div>
+                <dt>No gaps</dt>
+                <dd>Each track runs into the next.</dd>
+              </div>
+              <div>
+                <dt>One steady volume</dt>
+                <dd>No jumps between songs.</dd>
+              </div>
+              <div>
+                <dt>Yours offline</dt>
+                <dd>Download songs in their original format.</dd>
+              </div>
+              <div>
+                <dt>Almost any format</dt>
+                <dd>From FLAC to the rare ones.</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="text step">
+            <h2>Lyrics that follow the song</h2>
+            <p>They take the place of the queue, and move with the music.</p>
+            <dl>
+              <div>
+                <dt>Nothing to look for</dt>
+                <dd>musicah finds them when a track starts.</dd>
+              </div>
+              <div>
+                <dt>One key to switch</dt>
+                <dd>Press t for the queue, and t again for the lyrics.</dd>
+              </div>
+              <div>
+                <dt>As large as you like</dt>
+                <dd>Press T, and they take the whole window.</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
-      <section class="colors">
-        <div class="text reveal">
-          <h2>It dresses like your desktop</h2>
-          <p>musicah takes its colors from your terminal. Change the theme, and it follows.</p>
-          <dl>
-            <div>
-              <dt>No account</dt>
-              <dd>No sign-in, no statistics collected.</dd>
-            </div>
-            <div>
-              <dt>Just one command</dt>
-              <dd><code><i>$ </i>musicah play "artist title"</code>Finds the song and plays it.</dd>
-            </div>
-          </dl>
+      <section class="duo mirror" data-phase="0">
+        <div class="fixed">
+          <div class="terminal from-right reveal">
+            <div class="tui bare" data-scene="ImportThemes" aria-hidden="true"></div>
+          </div>
+          <div class="text step">
+            <h2>Bring your Spotify playlists</h2>
+            <p>Paste the link of a playlist. musicah finds the songs one by one.</p>
+            <dl>
+              <div>
+                <dt>Keep what you like</dt>
+                <dd>Choose the songs before they come in.</dd>
+              </div>
+              <div>
+                <dt>No waiting</dt>
+                <dd>Listen while the list fills up.</dd>
+              </div>
+              <div>
+                <dt>No Spotify account</dt>
+                <dd>The link of the playlist is enough.</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="text step">
+            <h2>It dresses like your desktop</h2>
+            <p>musicah takes its colors from your terminal. Change the theme, and it follows.</p>
+            <dl>
+              <div>
+                <dt>No account</dt>
+                <dd>No sign-in, no statistics collected.</dd>
+              </div>
+              <div>
+                <dt>Just one command</dt>
+                <dd><code><i>$ </i>musicah play "artist title"</code>Finds the song and plays it.</dd>
+              </div>
+              <div>
+                <dt>Your keys</dt>
+                <dd>Change any of them in the menu.</dd>
+              </div>
+            </dl>
+          </div>
         </div>
-        <div class="terminal from-right reveal">
-          <div class="tui bare" data-view="strip" aria-hidden="true"></div>
+      </section>
+      <section class="pet">
+        <svg class="mascot" aria-hidden="true"></svg>
+        <div class="text reveal">
+          <h2>Always the latest</h2>
+          <p>musicah tells you when a new version is out. Press Enter, and it updates itself.</p>
         </div>
       </section>
       <div class="numbers">
         <section>
           <div>20 ms<span>to open</span></div>
           <div>23 MB<span>of memory while it plays</span></div>
-          <div>14 MB<span>to download</span></div>
+          <div>15 MB<span>to download</span></div>
         </section>
         <footer>
-          <p>Free software, GPL 3 or later. Not affiliated with Google, YouTube or SoundCloud.</p>
+          <p>Free software, GPL 3 or later. Not affiliated with Google, YouTube, SoundCloud or Spotify.</p>
           <p><a href="#install">Install</a><a href="https://github.com/musicah-player/musicah">Source code</a></p>
         </footer>
       </div>
     </main>
     <script src="js/player.js"></script>
     <script src="js/scene.js"></script>
+    <script src="js/scenes.js"></script>
     <script src="js/install.js"></script>
     <script src="js/page.js"></script>
   </body>

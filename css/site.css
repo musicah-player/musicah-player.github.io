@@ -324,32 +324,6 @@ h2 {
     display: none;
   }
 }
-.queue,
-.colors {
-  --edge: calc((100vw - var(--frame))/2);
-  position: relative;
-  display: grid;
-  align-items: center;
-  padding: 10vh var(--edge);
-}
-.queue {
-  grid-template-columns: auto minmax(0,1fr);
-  gap: calc(var(--frame)*.1);
-}
-.colors {
-  grid-template-columns: minmax(0,1fr) auto;
-  gap: calc(var(--frame)*.018);
-}
-.colors .text {
-  padding-left: calc(var(--cell)*3);
-}
-.queue .tui {
-  --wide: calc(var(--cell)*58);
-  box-shadow: 0 30px 80px #0004;
-}
-.colors .tui {
-  --wide: calc(var(--cell)*78);
-}
 h2 {
   font-size: clamp(40px,calc(var(--frame)*.066),88px);
 }
@@ -403,6 +377,118 @@ dd code i {
 .text.shown > :nth-child(3) {
   transition-delay: .24s;
 }
+/* a window that stays still */
+.duo {
+  --edge: calc((100vw - var(--frame))/2);
+  position: relative;
+  padding: 0 var(--edge);
+}
+.fixed {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  column-gap: calc(var(--frame)*.1);
+  align-items: center;
+}
+.duo .terminal {
+  grid-area: 1/1;
+}
+.duo .step {
+  grid-area: 1/2;
+}
+.mirror .fixed {
+  grid-template-columns: minmax(0,1fr) auto;
+  column-gap: calc(var(--frame)*.04);
+}
+.mirror .terminal {
+  grid-area: 1/2;
+}
+.mirror .step {
+  grid-area: 1/1;
+  padding-left: calc(var(--cell)*3);
+}
+.duo .tui {
+  --wide: calc(var(--cell)*58);
+}
+.duo .paper {
+  box-shadow: 0 30px 80px #0004;
+}
+.duo.mirror .tui {
+  --wide: calc(var(--cell)*78);
+}
+@media (min-width:761px) and (min-height:600px) {
+  .duo {
+    height: 270svh;
+  }
+  .fixed {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .duo .step {
+    transition: opacity .3s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;
+  }
+  .duo[data-phase="0"] .step:last-child,
+  .duo[data-phase="1"] .step:nth-child(2) {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .duo[data-phase="0"] .step:last-child {
+    transform: translateY(28px);
+  }
+  .duo[data-phase="1"] .step:nth-child(2) {
+    transform: translateY(-28px);
+  }
+  .duo[data-phase="0"] .step:nth-child(2),
+  .duo[data-phase="1"] .step:last-child {
+    transition: opacity .5s .2s,transform .7s .16s cubic-bezier(.2,.8,.2,1),visibility 0s .16s;
+  }
+}
+.mirror .tui {
+  border-radius: 10px;
+}
+/* the mascot */
+.mascot {
+  display: block;
+  shape-rendering: crispEdges;
+}
+.m-body {
+  fill: var(--cream);
+}
+.m-o {
+  fill: var(--accent);
+}
+.m-r {
+  fill: #e5593f;
+  color: #e5593f;
+}
+.m-y {
+  fill: #f0b73f;
+  color: #f0b73f;
+}
+.m-g {
+  fill: #86b26a;
+  color: #86b26a;
+}
+.pet {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--frame)*.06);
+  padding: 10vh calc((100vw - var(--frame))/2 + var(--cell)*3) 0;
+}
+.pet .mascot {
+  width: 189px;
+  flex: none;
+}
+.pet h2 {
+  font-size: clamp(26px,calc(var(--frame)*.028),38px);
+  line-height: 1.08;
+  letter-spacing: -.03em;
+}
+.pet p {
+  margin-top: 12px;
+  max-width: 24em;
+}
 .numbers {
   position: relative;
   padding: 16vh calc((100vw - var(--frame))/2 + var(--cell)*3) 36px;
@@ -441,14 +527,38 @@ footer p + p {
   flex: none;
 }
 @media (min-width:761px) and (max-width:1199px) {
-  .queue,
-  .colors {
+  .duo {
     --cell: 6.2px;
-    gap: 40px;
-    padding-inline: 16px;
+    --edge: 16px;
   }
+  .fixed,
+  .mirror .fixed {
+    column-gap: 40px;
+  }
+  .pet,
   .numbers {
     padding-inline: 24px;
+  }
+}
+@media (max-width:760px),(max-height:599px) {
+  .duo {
+    padding: 9vh 16px;
+  }
+  .fixed,
+  .mirror .fixed {
+    grid-template-columns: minmax(0,1fr);
+    row-gap: 38px;
+  }
+  .duo .terminal {
+    grid-area: 2/1;
+    justify-self: center;
+  }
+  .duo .step {
+    padding: 0 4px;
+    grid-area: 1/1;
+  }
+  .duo .step:last-child {
+    grid-area: 3/1;
   }
 }
 @media (max-width:760px) {
@@ -476,24 +586,14 @@ footer p + p {
     left: 19px;
     font-size: 27px;
   }
-  .queue,
-  .colors {
-    grid-template-columns: minmax(0,1fr);
-    gap: 38px;
-    padding: 9vh 16px;
-  }
-  .colors .text {
-    padding: 0 4px;
-  }
-  .queue .tui,
-  .colors .tui {
+  .duo .tui,
+  .duo.mirror .tui {
     --wide: calc(100vw - 32px);
   }
-  .colors .terminal {
-    order: -1;
-  }
-  .text {
-    padding: 0 4px;
+  .pet {
+    flex-direction: column;
+    align-items: start;
+    padding: 9vh 20px 0;
   }
   .numbers {
     padding: 11vh 20px 28px;

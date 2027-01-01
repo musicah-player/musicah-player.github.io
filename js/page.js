@@ -109,7 +109,7 @@ const seen = new IntersectionObserver((entries) =>
     else if (target == stage) innerWidth < 1200 && win.classList.add("shown");
     else target.querySelectorAll(".reveal").forEach((e) => e.classList.add("shown"));
   }), { rootMargin: "0px 0px -30% 0px" });
-document.querySelectorAll(".stage,.queue,.colors,.numbers").forEach((e) => seen.observe(e));
+document.querySelectorAll(".stage,.duo,.pet,.numbers").forEach((e) => seen.observe(e));
 
 // ---- a faint light that follows the mouse, only where the background is a plain colour
 const mouse = matchMedia("(pointer:fine)").matches && !CALM;

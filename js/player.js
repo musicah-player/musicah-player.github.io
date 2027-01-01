@@ -52,6 +52,8 @@ const ICONS = {
   lens:
     '<path fill-rule="evenodd" d="M6 1a3 3 0 0 0-2.5 4.6L1 8.2l.8.8 2.6-2.5A3 3 0 1 0 6 1Zm0 1.1a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Z"/>',
   play: '<path d="M1.6 1v8L9 5Z"/>',
+  check: '<path d="M1 5.4 2 4.4l2 2L8.2 1.9l1 1L4 8.4Z"/>',
+  ring: '<path fill-rule="evenodd" d="M5 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Zm0 .8a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"/>',
   here: '<path d="M3 2.6v4.8L7 5Z"/>',
 };
 const esc = (s) => s.replace(/&/g, "&amp;"),
@@ -61,14 +63,26 @@ const esc = (s) => s.replace(/&/g, "&amp;"),
     return a * 60 + +b;
   },
   clock = (s) => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+// pieces of the grid: text from the left, to the right, in the middle, icons and lines
+const T = (r, c, s, k = "") => `<span class="${k}" style="top:${r}lh;left:${c}ch">${s}</span>`,
+  TR = (r, c, s, k = "") => `<span class="${k}" style="top:${r}lh;right:calc(100% - ${c}ch)">${s}</span>`,
+  TC = (r, a, b, s, k = "") => `<span class="ce ${k}" style="top:${r}lh;left:${a}ch;width:${b - a}ch">${s}</span>`,
+  I = (r, c, n, k) =>
+    `<svg class="${k}" viewBox="0 0 10 10" style="top:calc(${r}lh + .5lh - .62ch);left:calc(${c}ch - .12ch)">${ICONS[n]}</svg>`,
+  O = (r, a, b) => `<i style="top:${r + .5}lh;left:${a}ch;width:${b - a}ch"></i>`,
+  V = (c, a, b) => `<i class="v" style="left:${c}ch;top:${a}lh;height:${b - a}lh"></i>`,
+  COVER = (b, r, c, w, h) =>
+    `<img alt="" src="img/covers/${COVERS[TRACKS[b][0]]}.webp" style="top:${r}lh;left:${c}ch;width:${w}ch;height:${h}lh">`;
+// how far the two levels go, from one moment to the next
+function move(L, n) {
+  [0, 1].forEach((i) => {
+    const wave = .3 * Math.abs(Math.sin(n * .83 + (i + 1) * .4)) * Math.abs(Math.cos(n * .31)) + .08 * Math.sin(n * 2.1 + i + 1);
+    L[i] += (.52 + wave - L[i]) * .6;
+  });
+  return (-13 + 8 * Math.max(...L)).toFixed(1) + " dB";
+}
 function Player(el) {
   const st = { b: 10, t: 7, small: false };
-  const T = (r, c, s, k = "") => `<span class="${k}" style="top:${r}lh;left:${c}ch">${s}</span>`,
-    TR = (r, c, s, k = "") => `<span class="${k}" style="top:${r}lh;right:calc(100% - ${c}ch)">${s}</span>`,
-    I = (r, c, n, k) =>
-      `<svg class="${k}" viewBox="0 0 10 10" style="top:calc(${r}lh + .5lh - .62ch);left:calc(${c}ch - .12ch)">${ICONS[n]}</svg>`,
-    O = (r, a, b) => `<i style="top:${r + .5}lh;left:${a}ch;width:${b - a}ch"></i>`,
-    V = (c, a, b) => `<i class="v" style="left:${c}ch;top:${a}lh;height:${b - a}lh"></i>`;
   const row = (r, c, t, n, w, k, alb) => {
     const a = ALBUMS[t[0]];
     let x = t[1], s = esc(cut(x, w));
@@ -109,30 +123,6 @@ function Player(el) {
       h = T(0, 1, "MUSICAH", "f") + TR(0, 45, (a[2] == "FLAC" ? "flac" : "aac") + " 48.0kHz · vol 80%", "d") + O(1, 0, 46) +
         main(1, 44, 2, 20) + O(27, 0, 46) +
         T(28, 1, '<b class="a">Enter</b> play · <b class="a">/</b> search · <b class="a">F1</b> all keys', "d");
-    } else if (el.dataset.view == "queue") {
-      el.style.setProperty("--cols", 52);
-      el.style.setProperty("--rows", 33);
-      h = T(0, 1, "UP NEXT", "d") + TR(0, 51, "32 · 2:09:16", "d") + O(1, 0, 52);
-      const q = Math.max(0, Math.min(TRACKS.length - 13, st.b - 4));
-      for (let i = 0; i < 13; i++) {
-        const t = TRACKS[q + i], on = q + i == st.b;
-        h += row(2 + i, 5, t, 0, 38, on ? "b" : "", false) + TR(2 + i, 51, t[2], "d");
-        if (on) h += I(2 + i, 3, "play", "b") + I(2 + i, 1, "here", "d");
-      }
-      h += O(15, 0, 52) +
-        `<img alt="" src="img/covers/${
-          COVERS[b[0]]
-        }.webp" style="top:16.2lh;left:8.5ch;width:35ch;height:15lh"><span class="ce f" style="top:31.4lh;left:0;width:52ch">${
-          esc(b[1])
-        }</span><span class="ce d" style="top:32.4lh;left:0;width:52ch">${esc(a[0] + " · " + a[1])}</span>`;
-    } else if (el.dataset.view == "strip") {
-      el.style.setProperty("--cols", 72);
-      el.style.setProperty("--rows", 30);
-      h = main(1, 70, 0, 22) + O(27, 0, 72) + T(28, 1, "L", "d") + T(29, 1, "R", "d") +
-        `<u class="level l1" style="top:28.5lh;left:3ch;width:36ch"><s></s></u><u class="level l2" style="top:29.5lh;left:3ch;width:36ch"><s></s></u>` +
-        T(28, 44, "LUFS", "d") +
-        `<u class="lufs" style="top:28.1lh;left:49ch;width:16ch;height:.8lh">${"<s></s>".repeat(16)}</u>` + TR(28, 71, "-14.2") +
-        TR(29, 71, '<b class="d">PEAK</b> <b class="b peak">-9.2 dB</b>');
     } else {
       el.style.setProperty("--cols", 131);
       el.style.setProperty("--rows", 33);
@@ -163,10 +153,8 @@ function Player(el) {
         if (on) h += I(3 + i, 102, "play", "b") + I(3 + i, 100, "here", "d");
       }
       h += O(17, 100, 131) +
-        `<img alt="" src="img/covers/${COVERS[b[0]]}.webp" style="top:18lh;left:101ch;width:28ch;height:12lh">` +
-        `<span class="ce f" style="top:30lh;left:100ch;width:30ch">${
-          esc(b[1])
-        }</span><span class="ce d" style="top:31lh;left:100ch;width:30ch">${esc(cut(a[0] + " · " + a[1], 30))}</span>` +
+        COVER(st.b, 18, 101, 28, 12) + TC(30, 100, 130, esc(b[1]), "f") +
+        TC(31, 100, 130, esc(cut(a[0] + " · " + a[1], 30)), "d") +
         T(
           32,
           1,
@@ -189,20 +177,15 @@ function Player(el) {
     q(".bar").style.setProperty("--fill", st.t / d);
     if (st.small) return;
     n++;
-    [1, 2].forEach((i) => {
-      L[i - 1] +=
-        (.52 + .3 * Math.abs(Math.sin(n * .83 + i * .4)) * Math.abs(Math.cos(n * .31)) + .08 * Math.sin(n * 2.1 + i) - L[i - 1]) *
-        .6;
-      q(".l" + i).style.setProperty("--fill", L[i - 1]);
-    });
-    q(".peak").textContent = (-13 + 8 * Math.max(...L)).toFixed(1) + " dB";
+    q(".peak").textContent = move(L, n);
+    [1, 2].forEach((i) => q(".l" + i).style.setProperty("--fill", L[i - 1]));
     el.querySelectorAll(".lufs s").forEach((s, i) =>
       s.style.height = (62 + 30 * Math.sin((n - i) * .7) * Math.sin((n - i) * .23) + 8) + "%"
     );
   }
   el.innerHTML = '<div class="grid"></div>';
   const fit = () => {
-    const p = el.dataset.view != "queue" && innerWidth < 760;
+    const p = innerWidth < 760;
     if (p != st.small || !el.querySelector("span")) {
       st.small = p;
       draw();
